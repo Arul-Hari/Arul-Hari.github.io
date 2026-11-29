@@ -3,17 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harishanth Arudchelvan · Efficient speech recognition and multimodal AI</title>
-<meta name="description" content="Harishanth Arudchelvan is a researcher at the University of Moratuwa working on small, efficient speech recognition for Sinhala, Sri Lankan Tamil and English, with earlier work in computer vision and multimodal AI.">
+<title>Harishanth Arudchelvan · Efficient, multilingual and trustworthy AI</title>
+<meta name="description" content="Harishanth Arudchelvan is a researcher at the University of Moratuwa, Sri Lanka, working on efficient, multilingual and trustworthy AI: small speech models for under-served languages and multimodal AI that explains its decisions.">
 <meta name="author" content="Harishanth Arudchelvan">
 <link rel="canonical" href="https://arul-hari.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Harishanth Arudchelvan">
-<meta property="og:description" content="Research on small, efficient speech recognition for Sinhala, Sri Lankan Tamil and English. University of Moratuwa, Sri Lanka.">
+<meta property="og:description" content="Efficient, multilingual and trustworthy AI. Research Assistant at the University of Moratuwa, Sri Lanka.">
 <meta property="og:url" content="https://arul-hari.github.io/">
-<meta property="og:image" content="https://arul-hari.github.io/assets/img/harishanth.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#ffffff">
+<meta property="og:image" content="https://arul-hari.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Harishanth Arudchelvan: efficient, multilingual and trustworthy AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1418" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +34,7 @@
   "jobTitle": "Research Assistant",
   "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Moratuwa"},
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Peradeniya"},
-  "knowsAbout": ["Automatic speech recognition", "Knowledge distillation", "Model compression", "Low-resource languages", "Computer vision", "Multimodal AI"],
+  "knowsAbout": ["Efficient machine learning", "Knowledge distillation", "Model compression", "Automatic speech recognition", "Low-resource languages", "Multimodal AI", "Trustworthy AI"],
   "sameAs": ["https://github.com/Arul-Hari", "https://www.linkedin.com/in/arulhari", "https://people.ce.pdn.ac.lk/students/e19/133/"]
 }
 </script>
@@ -189,6 +194,28 @@ h2 + .pubgroup{margin-top:0}
 .contact-line{font-family:var(--serif);font-size:1.25rem}
 footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--ink-3);font-size:.88rem}
 
+.seeking{margin:1rem 0 0;padding:.55rem .75rem;border-left:3px solid var(--accent);background:var(--band);border-radius:0 .45rem .45rem 0;font-size:.93rem;line-height:1.4;color:var(--ink)}
+.callout{margin:1.2rem 0 0;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--band);border-radius:0 .6rem .6rem 0;color:var(--ink)}
+.themes{list-style:none;padding:0;margin:0;display:grid;gap:1.1rem}
+.themes > li{margin:0;display:grid;grid-template-columns:2.2rem 1fr;gap:.9rem;padding:1.1rem 0 0;border-top:1px solid var(--rule)}
+.themes .num{font-family:var(--serif);font-size:1.45rem;line-height:1;color:var(--accent);padding-top:.15rem}
+.themes h3{font-family:var(--sans);font-size:1.06rem;font-weight:600;margin-bottom:.25rem}
+.themes .q{font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.45;color:var(--ink);margin:0 0 .4rem}
+.themes p{margin:0 0 .35rem;color:var(--ink-2)}
+.themes .rel{font-size:.93rem;color:var(--ink-3);margin:0}
+.lede{color:var(--ink-2);margin-bottom:1.1rem}
+
+/* ---------- dark ---------- */
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1418;--band:#18212a;--ink:#e7ecf0;--ink-2:#b5bfc8;--ink-3:#8d98a3;--rule:#28323c;--accent:#62c6ba;--accent-deep:#93dcd2}
+  a{text-decoration-color:rgba(98,198,186,.4)}
+  .skip{background:#e7ecf0;color:#0f1418}
+  .interests li{background:transparent}
+  .figs img.contain{background:#fff}
+  .portrait{filter:brightness(.95)}
+  .wave .axis{stroke:#3a4652}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:62rem){
   .page{grid-template-columns:1fr;gap:0;padding:0 1.35rem}
@@ -198,6 +225,7 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
   .role{align-self:start;font-size:.95rem}
   .links{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));margin-top:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--rule)}
   .toc,.updated{display:none}
+  .seeking{grid-column:1/-1;margin-top:1rem}
   main{padding-top:2rem;max-width:none}
 }
 @media (max-width:40rem){
@@ -232,7 +260,8 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
 <aside class="rail" aria-label="Profile">
   <img class="portrait" src="assets/img/harishanth.jpg" alt="Portrait of Harishanth Arudchelvan" width="400" height="400">
   <h1>Harishanth Arudchelvan</h1>
-  <p class="role"><span>Research Assistant and MSc researcher, University of Moratuwa</span><span>Efficient speech recognition and multimodal AI</span></p>
+  <p class="role"><span>Research Assistant, University of Moratuwa, Sri Lanka</span><span>Efficient, multilingual and trustworthy AI</span></p>
+  <p class="seeking">Looking for PhD positions from late 2027 in efficient, multilingual or trustworthy AI. <a href="#contact">Contact me</a></p>
   <ul class="links">
     <li><a href="mailto:harishantharudchelvan@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Email</a></li>
     <li><a href="cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>CV (PDF)</a></li>
@@ -242,8 +271,9 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
   </ul>
   <nav class="toc" aria-label="Sections">
     <ol>
+      <li><a href="#interests">Research interests</a></li>
       <li><a href="#news">News</a></li>
-      <li><a href="#research">Research</a></li>
+      <li><a href="#research">Research projects</a></li>
       <li><a href="#publications">Publications and talks</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
@@ -258,12 +288,8 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
 <main id="content">
 
 <div class="intro">
-  <p class="statement">I work on speech recognition for languages that large models serve poorly. My current research asks how small a recogniser for Sinhala, Sri Lankan Tamil and English can be made, through knowledge distillation and compression, while staying accurate on an ordinary CPU.</p>
-  <p class="statement-2">I am a Research Assistant at the University of Moratuwa, Sri Lanka, doing an MSc by research with Prof. Uthayasanker Thayasivam. Before speech, I built computer vision systems that assess concrete damage from photographs, and I help develop a video-and-speech system that assesses defibrillation skills in medical training. I graduated in Computer Engineering from the University of Peradeniya with First Class Honours, and I am interested in PhD opportunities in efficient, trustworthy speech and multimodal AI.</p>
-  <ul class="interests" aria-label="Research interests">
-    <li>Speech recognition</li><li>Knowledge distillation</li><li>Model compression</li><li>Low-resource languages</li><li>Multimodal AI</li><li>Trustworthy AI</li>
-  </ul>
-
+  <p class="statement">I am interested in AI that works for everyone: models small enough to run on everyday devices, accurate in the languages that large models overlook, and transparent enough to be trusted where decisions matter, as in healthcare and education.</p>
+  <p class="statement-2">I am a Research Assistant and MSc researcher at the University of Moratuwa, Sri Lanka, where I work with Prof. Uthayasanker Thayasivam on efficient speech recognition: one small model for Sinhala, Sri Lankan Tamil and English. Alongside this, I co-supervise ARTS, a video-and-speech system that assesses defibrillation skills in medical training, and before it I built computer vision models that judge concrete damage from a single photograph. I hold a BSc in Computer Engineering with First Class Honours from the University of Peradeniya.</p>
   <figure class="speech">
     <svg class="wave" viewBox="0 0 700 120" role="img" aria-labelledby="wave-title" preserveAspectRatio="none">
     <title id="wave-title">Waveform of three spoken greetings, one in Tamil, one in Sinhala and one in English</title>
@@ -360,9 +386,34 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
       <span class="w"><span class="word" lang="si">ආයුබෝවන්</span><span class="lang">Sinhala</span></span>
       <span class="w"><span class="word" lang="en">hello</span><span class="lang">English</span></span>
     </div>
-    <figcaption>A greeting in Tamil, Sinhala and English, as a recogniser sees it: one waveform, three scripts. Speech in Sri Lanka often moves between these languages, so the goal is one small model that handles all three.</figcaption>
+    <figcaption>A greeting in Tamil, Sinhala and English, as a recogniser hears it: one waveform, three scripts. Everyday speech in Sri Lanka moves between these languages, and my current work builds one small model for all three.</figcaption>
   </figure>
 </div>
+
+<section id="interests" aria-labelledby="interests-h">
+  <h2 id="interests-h">Research interests</h2>
+  <p class="lede">Three questions connect the work I have done so far and the research I want to pursue in a PhD.</p>
+  <ol class="themes">
+    <li><span class="num" aria-hidden="true">1</span><div>
+      <h3>Efficient models</h3>
+      <p class="q">How much of a large model’s ability can a small model keep, and who pays for what is lost?</p>
+      <p>I study knowledge distillation and compression, and I measure what they cost for each language and on the hardware people actually use, not only on a server GPU.</p>
+      <p class="rel">Related: <a href="#p-msc">efficient speech recognition for three languages</a></p>
+    </div></li>
+    <li><span class="num" aria-hidden="true">2</span><div>
+      <h3>Language technology for under-served languages</h3>
+      <p class="q">How do we build accurate systems when labelled data is scarce, scripts differ, and speakers switch languages mid-sentence?</p>
+      <p>My current focus is Sinhala, Sri Lankan Tamil and English in one model. More broadly, I am interested in making the most of scarce data, from careful evaluation to synthetic and teacher-generated training data.</p>
+      <p class="rel">Related: <a href="#p-msc">trilingual speech recognition</a>, <a href="#p-concrete">synthetic data for concrete damage</a></p>
+    </div></li>
+    <li><span class="num" aria-hidden="true">3</span><div>
+      <h3>Trustworthy multimodal AI</h3>
+      <p class="q">When can a model’s judgement be trusted in a high-stakes setting, and how should it explain itself to the people it affects?</p>
+      <p>In ARTS, every pass or fail comes with the rule and the evidence behind it, and the system is compared against expert assessors. Earlier, I studied how stress and urgency change what people need from disaster early-warning systems.</p>
+      <p class="rel">Related: <a href="#p-arts">ARTS</a>, <a href="#p-ews">early-warning systems</a></p>
+    </div></li>
+  </ol>
+</section>
 
 <section id="news" aria-labelledby="news-h">
   <h2 id="news-h">News</h2>
@@ -377,9 +428,9 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
 </section>
 
 <section id="research" aria-labelledby="research-h">
-  <h2 id="research-h">Research</h2>
+  <h2 id="research-h">Research projects</h2>
 
-  <article class="project">
+  <article class="project" id="p-msc">
     <h3>Small, efficient speech recognition for Sinhala, Sri Lankan Tamil and English</h3>
     <p class="meta"><span>MSc by research, University of Moratuwa, supervised by Prof. Uthayasanker Thayasivam</span><span>Oct 2026 to present</span></p>
     <p>Large multilingual speech recognisers work well for some languages and much less well for others, and most are too large for the hardware many people in Sri Lanka use. Sinhala and Sri Lankan Tamil are both under-served, and everyday speech often mixes them with English. I am studying how the knowledge of a large pretrained speech model can be distilled into one small model that handles all three languages, and which further compression steps can be added before accuracy drops.</p>
@@ -398,7 +449,7 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
     <p class="topics">Speech recognition, knowledge distillation, model compression, low-resource languages</p>
   </article>
 
-  <article class="project">
+  <article class="project" id="p-arts">
     <h3>ARTS: AI-assisted assessment of defibrillation skills</h3>
     <p class="meta"><span>Department of Computer Engineering with the Department of Anaesthesiology and Critical Care, University of Peradeniya</span><span>Feb 2026 to present; research collaborator and co-supervisor of the final-year student team</span></p>
     <p>Medical students practise defibrillation in simulation labs, where every step is short, fast and safety-critical, and even experienced assessors agree only moderately. ARTS assesses each step of a recorded procedure from the video and from the student’s spoken safety commands, and explains every decision it makes.</p>
@@ -415,7 +466,7 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
     </ul>
   </article>
 
-  <article class="project">
+  <article class="project" id="p-concrete">
     <h3>Classifying concrete degradation and estimating residual strength from a photograph</h3>
     <p class="meta"><span>Final-year research project, University of Peradeniya, with the Department of Civil Engineering</span><span>Dec 2024 to Aug 2025</span></p>
     <p class="pull">One image of a concrete surface, three questions: what kind of damage is this, where is it, and how much strength is left?</p>
@@ -438,7 +489,7 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
     </ul>
   </article>
 
-  <article class="project">
+  <article class="project" id="p-ews">
     <h3>Situational vulnerability in disaster early-warning systems</h3>
     <p class="meta"><span>Remote research collaboration with Dr. Anuradha Madugalla, Deakin University</span></p>
     <p>People use early-warning systems under stress, urgency and cognitive overload, conditions that most requirements methods do not model. I reviewed the literature on human-centred, contextual and adaptive requirements engineering and on disaster informatics, and designed interview and survey studies toward a context-aware, goal-oriented requirements framework with explainable adaptive behaviour.</p>
@@ -541,7 +592,8 @@ footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);colo
 
 <section id="contact" aria-labelledby="contact-h">
   <h2 id="contact-h">Contact</h2>
-  <p>I am happy to hear from researchers working on speech, efficient models or multimodal AI, and from anyone interested in Sinhala and Tamil language technology. References are available on request.</p>
+  <p>I am happy to hear from researchers working on efficient models, speech and language technology or multimodal AI, and from anyone interested in Sinhala and Tamil language technology. If you are recruiting PhD students in these areas, I would be glad to talk.</p>
+  <p class="muted">References are available on request. A short <a href="bio.txt">bio</a> is available for talks and introductions.</p>
   <p class="contact-line"><a href="mailto:harishantharudchelvan@gmail.com">harishantharudchelvan@gmail.com</a></p>
   <p class="muted">Based in Sri Lanka. Also on <a href="https://github.com/Arul-Hari">GitHub</a> and <a href="https://www.linkedin.com/in/arulhari">LinkedIn</a>.</p>
 </section>
