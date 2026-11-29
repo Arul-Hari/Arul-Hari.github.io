@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harishanth Arudchelvan · Efficient speech recognition and multimodal AI</title>
+<meta name="description" content="Harishanth Arudchelvan is a researcher at the University of Moratuwa working on small, efficient speech recognition for Sinhala, Sri Lankan Tamil and English, with earlier work in computer vision and multimodal AI.">
+<meta name="author" content="Harishanth Arudchelvan">
+<link rel="canonical" href="https://arul-hari.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Harishanth Arudchelvan">
+<meta property="og:description" content="Research on small, efficient speech recognition for Sinhala, Sri Lankan Tamil and English. University of Moratuwa, Sri Lanka.">
+<meta property="og:url" content="https://arul-hari.github.io/">
+<meta property="og:image" content="https://arul-hari.github.io/assets/img/harishanth.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Noto+Sans+Tamil:wght@500&family=Noto+Sans+Sinhala:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Harishanth Arudchelvan",
+  "url": "https://arul-hari.github.io/",
+  "image": "https://arul-hari.github.io/assets/img/harishanth.jpg",
+  "email": "mailto:harishantharudchelvan@gmail.com",
+  "jobTitle": "Research Assistant",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Moratuwa"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Peradeniya"},
+  "knowsAbout": ["Automatic speech recognition", "Knowledge distillation", "Model compression", "Low-resource languages", "Computer vision", "Multimodal AI"],
+  "sameAs": ["https://github.com/Arul-Hari", "https://www.linkedin.com/in/arulhari", "https://people.ce.pdn.ac.lk/students/e19/133/"]
+}
+</script>
+<style>
+:root{
+  --bg:#ffffff;
+  --band:#f1f4f6;
+  --ink:#15202b;
+  --ink-2:#4b5662;
+  --ink-3:#6b7681;
+  --rule:#dce2e7;
+  --accent:#126c66;
+  --accent-deep:#0b4f4a;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --tamil:"Noto Sans Tamil", "Latha", "Tamil MN", sans-serif;
+  --sinhala:"Noto Sans Sinhala", "Iskoola Pota", "Sinhala MN", sans-serif;
+  --rail:17.5rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6;font-feature-settings:"kern","liga";-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(18,108,102,.35)}
+a:hover{color:var(--accent-deep);text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.5rem .8rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+p{margin:0 0 .9em}
+ul{margin:0;padding-left:1.15em}
+li{margin:.25em 0}
+li::marker{color:var(--ink-3)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink);margin:0}
+abbr{text-decoration:none}
+
+/* ---------- layout ---------- */
+.page{max-width:70rem;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:4.5rem}
+.rail{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:3.25rem 0 2rem;display:flex;flex-direction:column}
+main{padding:3.25rem 0 5rem;max-width:44rem}
+
+/* ---------- rail ---------- */
+.portrait{width:8.75rem;height:8.75rem;border-radius:1.1rem;object-fit:cover;display:block;background:var(--band)}
+.rail h1{font-size:1.85rem;line-height:1.15;margin:1.25rem 0 .5rem;letter-spacing:-.005em}
+.role{color:var(--ink-2);font-size:1rem;line-height:1.45;margin:0}
+.role span{display:block}
+.links{list-style:none;padding:0;margin:1.4rem 0 0;display:grid;gap:.15rem}
+.links li{margin:0}
+.links a{display:flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;padding:.22rem 0;font-size:.98rem}
+.links a:hover{color:var(--accent)}
+.links svg{width:1.05rem;height:1.05rem;flex:none;color:var(--ink-3)}
+.links a:hover svg{color:var(--accent)}
+.toc{margin-top:2rem;border-top:1px solid var(--rule);padding-top:1.1rem}
+.toc ol{list-style:none;padding:0;margin:0}
+.toc li{margin:0}
+.toc a{display:block;padding:.2rem 0 .2rem .85rem;margin-left:-.85rem;border-left:2px solid transparent;color:var(--ink-3);text-decoration:none;font-size:.95rem}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current="true"]{color:var(--ink);border-left-color:var(--accent)}
+.updated{margin-top:auto;padding-top:2rem;color:var(--ink-3);font-size:.85rem}
+
+/* ---------- intro ---------- */
+.intro{margin-bottom:3.5rem}
+.statement{font-family:var(--serif);font-size:clamp(1.45rem,1.1rem + 1.2vw,1.9rem);line-height:1.33;font-weight:400;letter-spacing:-.008em;margin:0 0 1.1rem;font-optical-sizing:auto}
+.statement-2{color:var(--ink-2);font-size:1.0625rem;max-width:40rem}
+.interests{list-style:none;padding:0;margin:1.1rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem}
+.interests li{margin:0;padding:.18rem .7rem;border:1px solid var(--rule);border-radius:999px;font-size:.9rem;color:var(--ink-2);background:#fff}
+.speech{margin:2.25rem 0 0;padding:1.5rem 1.5rem 1.2rem;background:var(--band);border-radius:.9rem}
+.wave{display:block;width:100%;height:6.5rem;overflow:visible}
+.wave .axis{stroke:#c9d2da;stroke-width:1;vector-effect:non-scaling-stroke}
+.transcript{display:grid;grid-template-columns:2fr 30fr 6fr 32fr 6fr 22fr 2fr;margin-top:.65rem}
+.transcript .w{grid-row:1;border-top:1.5px solid #9fb0bd;position:relative;padding-top:.55rem;text-align:center}
+.transcript .w::before,.transcript .w::after{content:"";position:absolute;top:-6px;width:1.5px;height:6px;background:#9fb0bd}
+.transcript .w::before{left:0}.transcript .w::after{right:0}
+.transcript .w:nth-child(1){grid-column:2}.transcript .w:nth-child(2){grid-column:4}.transcript .w:nth-child(3){grid-column:6}
+.word{display:block;font-size:clamp(1.05rem,.9rem + .7vw,1.35rem);line-height:1.5;color:var(--ink)}
+.word[lang="ta"]{font-family:var(--tamil);font-weight:500}
+.word[lang="si"]{font-family:var(--sinhala);font-weight:500}
+.word[lang="en"]{font-family:var(--serif);font-style:italic}
+.lang{display:block;font-size:.82rem;color:var(--ink-3);line-height:1.3}
+.speech figcaption{margin-top:1rem;color:var(--ink-2);font-size:.95rem;line-height:1.5}
+@media (prefers-reduced-motion:no-preference){
+  .wave .b{transform-box:fill-box;transform-origin:center;transform:scaleY(.04);animation:rise .55s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 14ms + 150ms)}
+  .transcript .w{opacity:0;animation:appear .5s ease-out forwards}
+  .transcript .w:nth-child(1){animation-delay:.62s}.transcript .w:nth-child(2){animation-delay:1.12s}.transcript .w:nth-child(3){animation-delay:1.5s}
+}
+@keyframes rise{to{transform:scaleY(1)}}
+@keyframes appear{to{opacity:1}}
+
+/* ---------- sections ---------- */
+section{padding-top:1rem;margin-top:2.75rem;scroll-margin-top:1rem}
+h2{font-size:1.6rem;line-height:1.25;margin-bottom:1.25rem;letter-spacing:-.005em}
+h3{font-size:1.2rem;line-height:1.3}
+.muted{color:var(--ink-2)}
+.small{font-size:.92rem}
+
+/* news */
+.news{list-style:none;padding:0}
+.news li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;margin:0;padding:.5rem 0;border-top:1px solid var(--rule)}
+.news li:last-child{border-bottom:1px solid var(--rule)}
+.news time,.when{color:var(--ink-3);font-size:.92rem;font-variant-numeric:tabular-nums;padding-top:.1rem}
+
+/* research */
+.project{padding:1.6rem 0 1.4rem;border-top:1px solid var(--rule)}
+.project:first-of-type{border-top:0;padding-top:0}
+.project h3{margin-bottom:.35rem}
+.meta{color:var(--ink-2);font-size:.95rem;line-height:1.45;margin:0 0 .85rem}
+.meta span{display:block}
+.project ul{margin:.2rem 0 .9rem}
+.topics{color:var(--ink-3);font-size:.92rem;margin:.4rem 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin:.6rem 0 0;padding:0;list-style:none;font-size:.97rem}
+.actions li{margin:0}
+.figs{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:.9rem;margin:1.1rem 0 .4rem}
+.figs figure{margin:0}
+.figs img{width:100%;height:10.5rem;object-fit:cover;border-radius:.55rem;display:block;background:var(--band)}
+.figs img.contain{object-fit:contain;background:#fff;border:1px solid var(--rule)}
+.figs figcaption{font-size:.85rem;color:var(--ink-3);margin-top:.4rem;line-height:1.4}
+.pull{font-family:var(--serif);font-size:1.12rem;line-height:1.45;color:var(--ink);margin:0 0 .8rem}
+.pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:1rem 0 1rem;padding:0;list-style:none;counter-reset:step}
+.pipeline li{margin:0;background:var(--band);border-radius:.55rem;padding:.65rem .7rem .7rem;font-size:.9rem;line-height:1.35;color:var(--ink-2);position:relative}
+.pipeline li strong{display:block;color:var(--ink);font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.pipeline li:not(:last-child)::after{content:"";position:absolute;right:-.42rem;top:50%;width:.4rem;height:.4rem;border-top:1.5px solid #9fb0bd;border-right:1.5px solid #9fb0bd;transform:translateY(-50%) rotate(45deg);z-index:1}
+.earlier{margin-top:.5rem}
+
+/* publications */
+.pubs{list-style:none;padding:0}
+.pubs > li{margin:0 0 1.25rem}
+.pub-title{font-family:var(--serif);font-size:1.07rem;line-height:1.4;display:block;color:var(--ink)}
+.authors{display:block;color:var(--ink-2);font-size:.95rem;margin-top:.2rem}
+.authors strong{color:var(--ink);font-weight:600}
+.venue{display:block;font-size:.95rem;margin-top:.1rem}
+.status{color:var(--accent-deep);font-weight:600}
+.pubgroup{font-family:var(--sans);font-size:1rem;font-weight:600;color:var(--ink-2);margin:1.6rem 0 .75rem}
+h2 + .pubgroup{margin-top:0}
+.skills + .pubgroup{margin-top:2rem}
+.note{font-size:.88rem;color:var(--ink-3)}
+
+/* timeline */
+.timeline{list-style:none;padding:0}
+.timeline > li{display:grid;grid-template-columns:8.5rem 1fr;gap:1.25rem;margin:0;padding:1rem 0;border-top:1px solid var(--rule)}
+.timeline > li:last-child{border-bottom:1px solid var(--rule)}
+.timeline h3{font-family:var(--sans);font-size:1.02rem;font-weight:600;line-height:1.4}
+.timeline .org{color:var(--ink-2);display:block;font-size:.97rem}
+.timeline p,.timeline ul{margin:.4rem 0 0;font-size:.97rem}
+
+/* projects grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2.25rem}
+.grid2 h3{font-family:var(--sans);font-size:1.02rem;font-weight:600}
+.grid2 p{font-size:.97rem;margin:.3rem 0 .35rem}
+.grid2 .when{display:block;padding:0}
+.grid2 .actions{font-size:.92rem;margin-top:.1rem}
+
+/* lists */
+.plain{list-style:none;padding:0}
+.plain > li{margin:0 0 .7rem}
+.skills{display:grid;grid-template-columns:10.5rem 1fr;gap:.55rem 1.25rem;margin:0}
+.skills dt{font-weight:600;color:var(--ink)}
+.skills dd{margin:0;color:var(--ink-2)}
+.contact-line{font-family:var(--serif);font-size:1.25rem}
+footer{margin-top:4rem;padding-top:1.25rem;border-top:1px solid var(--rule);color:var(--ink-3);font-size:.88rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:62rem){
+  .page{grid-template-columns:1fr;gap:0;padding:0 1.35rem}
+  .rail{position:static;height:auto;overflow:visible;padding:2rem 0 0;display:grid;grid-template-columns:6rem 1fr;column-gap:1.25rem;align-items:center}
+  .portrait{width:6rem;height:6rem;border-radius:.9rem;grid-row:1/3}
+  .rail h1{font-size:1.6rem;margin:0 0 .3rem;align-self:end}
+  .role{align-self:start;font-size:.95rem}
+  .links{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));margin-top:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--rule)}
+  .toc,.updated{display:none}
+  main{padding-top:2rem;max-width:none}
+}
+@media (max-width:40rem){
+  .pipeline{grid-template-columns:1fr 1fr}
+  .pipeline li:nth-child(2)::after{display:none}
+  .figs{grid-template-columns:1fr 1fr}
+  .figs figure:first-child{grid-column:1/-1}
+}
+@media (max-width:34rem){
+  body{font-size:1rem}
+  .speech{padding:1.1rem .9rem 1rem;margin-left:-.35rem;margin-right:-.35rem}
+  .wave{height:5rem}
+  .news li{grid-template-columns:1fr;gap:0}
+  .timeline > li{grid-template-columns:1fr;gap:.15rem}
+  .grid2{grid-template-columns:1fr}
+  .figs img{height:9.5rem}
+  .skills{grid-template-columns:1fr;gap:.1rem}
+  .skills dd{margin-bottom:.6rem}
+}
+@media print{
+  .rail .toc,.skip,.speech{display:none}
+  .page{display:block}
+  .rail{position:static;height:auto}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+
+<aside class="rail" aria-label="Profile">
+  <img class="portrait" src="assets/img/harishanth.jpg" alt="Portrait of Harishanth Arudchelvan" width="400" height="400">
+  <h1>Harishanth Arudchelvan</h1>
+  <p class="role"><span>Research Assistant and MSc researcher, University of Moratuwa</span><span>Efficient speech recognition and multimodal AI</span></p>
+  <ul class="links">
+    <li><a href="mailto:harishantharudchelvan@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Email</a></li>
+    <li><a href="cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>CV (PDF)</a></li>
+    <li><a href="https://github.com/Arul-Hari"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/arulhari"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3zM9.5 9.75h3.83v1.5h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v6.43h-4v-5.7c0-1.36-.03-3.11-1.9-3.11-1.9 0-2.18 1.48-2.18 3.01v5.8h-4z"/></svg>LinkedIn</a></li>
+    <li><a href="https://people.ce.pdn.ac.lk/students/e19/133/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c1.4 1.3 3.1 2 5 2s3.6-.7 5-2v-4.5"/></svg>Peradeniya profile</a></li>
+  </ul>
+  <nav class="toc" aria-label="Sections">
+    <ol>
+      <li><a href="#news">News</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications and talks</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Engineering projects</a></li>
+      <li><a href="#more">Skills, honours and training</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+  <p class="updated">Last updated November 2026</p>
+</aside>
+
+<main id="content">
+
+<div class="intro">
+  <p class="statement">I work on speech recognition for languages that large models serve poorly. My current research asks how small a recogniser for Sinhala, Sri Lankan Tamil and English can be made, through knowledge distillation and compression, while staying accurate on an ordinary CPU.</p>
+  <p class="statement-2">I am a Research Assistant at the University of Moratuwa, Sri Lanka, doing an MSc by research with Prof. Uthayasanker Thayasivam. Before speech, I built computer vision systems that assess concrete damage from photographs, and I help develop a video-and-speech system that assesses defibrillation skills in medical training. I graduated in Computer Engineering from the University of Peradeniya with First Class Honours, and I am interested in PhD opportunities in efficient, trustworthy speech and multimodal AI.</p>
+  <ul class="interests" aria-label="Research interests">
+    <li>Speech recognition</li><li>Knowledge distillation</li><li>Model compression</li><li>Low-resource languages</li><li>Multimodal AI</li><li>Trustworthy AI</li>
+  </ul>
+
+  <figure class="speech">
+    <svg class="wave" viewBox="0 0 700 120" role="img" aria-labelledby="wave-title" preserveAspectRatio="none">
+    <title id="wave-title">Waveform of three spoken greetings, one in Tamil, one in Sinhala and one in English</title>
+    <defs><linearGradient id="vir" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="700" y2="0"><stop offset="0" stop-color="#46327e"/><stop offset=".25" stop-color="#365c8d"/><stop offset=".5" stop-color="#277f8e"/><stop offset=".75" stop-color="#1fa187"/><stop offset="1" stop-color="#4ac16d"/></linearGradient></defs>
+    <line class="axis" x1="0" y1="60" x2="700" y2="60"/>
+    <g fill="url(#vir)">
+    <rect class="b" style="--i:2" x="15.5" y="54.4" width="4" height="11.2" rx="2"/>
+    <rect class="b" style="--i:3" x="22.5" y="45.2" width="4" height="29.5" rx="2"/>
+    <rect class="b" style="--i:4" x="29.5" y="33.8" width="4" height="52.4" rx="2"/>
+    <rect class="b" style="--i:5" x="36.5" y="34.3" width="4" height="51.4" rx="2"/>
+    <rect class="b" style="--i:6" x="43.5" y="23.9" width="4" height="72.2" rx="2"/>
+    <rect class="b" style="--i:7" x="50.5" y="24.0" width="4" height="72.0" rx="2"/>
+    <rect class="b" style="--i:8" x="57.5" y="28.6" width="4" height="62.9" rx="2"/>
+    <rect class="b" style="--i:9" x="64.5" y="23.8" width="4" height="72.3" rx="2"/>
+    <rect class="b" style="--i:10" x="71.5" y="33.9" width="4" height="52.3" rx="2"/>
+    <rect class="b" style="--i:11" x="78.5" y="26.7" width="4" height="66.6" rx="2"/>
+    <rect class="b" style="--i:12" x="85.5" y="25.5" width="4" height="69.0" rx="2"/>
+    <rect class="b" style="--i:13" x="92.5" y="19.7" width="4" height="80.7" rx="2"/>
+    <rect class="b" style="--i:14" x="99.5" y="8.5" width="4" height="102.9" rx="2"/>
+    <rect class="b" style="--i:15" x="106.5" y="6.0" width="4" height="108.0" rx="2"/>
+    <rect class="b" style="--i:16" x="113.5" y="13.0" width="4" height="94.0" rx="2"/>
+    <rect class="b" style="--i:17" x="120.5" y="13.3" width="4" height="93.4" rx="2"/>
+    <rect class="b" style="--i:18" x="127.5" y="10.2" width="4" height="99.6" rx="2"/>
+    <rect class="b" style="--i:19" x="134.5" y="12.1" width="4" height="95.8" rx="2"/>
+    <rect class="b" style="--i:20" x="141.5" y="26.0" width="4" height="68.1" rx="2"/>
+    <rect class="b" style="--i:21" x="148.5" y="24.0" width="4" height="72.0" rx="2"/>
+    <rect class="b" style="--i:22" x="155.5" y="9.8" width="4" height="100.4" rx="2"/>
+    <rect class="b" style="--i:23" x="162.5" y="23.3" width="4" height="73.4" rx="2"/>
+    <rect class="b" style="--i:24" x="169.5" y="8.4" width="4" height="103.2" rx="2"/>
+    <rect class="b" style="--i:25" x="176.5" y="20.6" width="4" height="78.7" rx="2"/>
+    <rect class="b" style="--i:26" x="183.5" y="26.8" width="4" height="66.4" rx="2"/>
+    <rect class="b" style="--i:27" x="190.5" y="32.2" width="4" height="55.6" rx="2"/>
+    <rect class="b" style="--i:28" x="197.5" y="36.0" width="4" height="48.1" rx="2"/>
+    <rect class="b" style="--i:29" x="204.5" y="38.4" width="4" height="43.1" rx="2"/>
+    <rect class="b" style="--i:30" x="211.5" y="48.1" width="4" height="23.9" rx="2"/>
+    <rect class="b" style="--i:31" x="218.5" y="53.8" width="4" height="12.4" rx="2"/>
+    <rect class="b" style="--i:38" x="267.5" y="53.7" width="4" height="12.7" rx="2"/>
+    <rect class="b" style="--i:39" x="274.5" y="43.8" width="4" height="32.4" rx="2"/>
+    <rect class="b" style="--i:40" x="281.5" y="35.0" width="4" height="50.1" rx="2"/>
+    <rect class="b" style="--i:41" x="288.5" y="35.1" width="4" height="49.9" rx="2"/>
+    <rect class="b" style="--i:42" x="295.5" y="32.5" width="4" height="54.9" rx="2"/>
+    <rect class="b" style="--i:43" x="302.5" y="30.5" width="4" height="58.9" rx="2"/>
+    <rect class="b" style="--i:44" x="309.5" y="27.2" width="4" height="65.5" rx="2"/>
+    <rect class="b" style="--i:45" x="316.5" y="31.9" width="4" height="56.2" rx="2"/>
+    <rect class="b" style="--i:46" x="323.5" y="25.2" width="4" height="69.6" rx="2"/>
+    <rect class="b" style="--i:47" x="330.5" y="13.2" width="4" height="93.7" rx="2"/>
+    <rect class="b" style="--i:48" x="337.5" y="10.3" width="4" height="99.4" rx="2"/>
+    <rect class="b" style="--i:49" x="344.5" y="11.6" width="4" height="96.9" rx="2"/>
+    <rect class="b" style="--i:50" x="351.5" y="6.0" width="4" height="108.0" rx="2"/>
+    <rect class="b" style="--i:51" x="358.5" y="10.7" width="4" height="98.6" rx="2"/>
+    <rect class="b" style="--i:52" x="365.5" y="26.0" width="4" height="68.1" rx="2"/>
+    <rect class="b" style="--i:53" x="372.5" y="21.0" width="4" height="78.0" rx="2"/>
+    <rect class="b" style="--i:54" x="379.5" y="13.3" width="4" height="93.4" rx="2"/>
+    <rect class="b" style="--i:55" x="386.5" y="6.0" width="4" height="108.0" rx="2"/>
+    <rect class="b" style="--i:56" x="393.5" y="6.0" width="4" height="108.0" rx="2"/>
+    <rect class="b" style="--i:57" x="400.5" y="11.1" width="4" height="97.8" rx="2"/>
+    <rect class="b" style="--i:58" x="407.5" y="6.0" width="4" height="108.0" rx="2"/>
+    <rect class="b" style="--i:59" x="414.5" y="25.3" width="4" height="69.3" rx="2"/>
+    <rect class="b" style="--i:60" x="421.5" y="29.1" width="4" height="61.8" rx="2"/>
+    <rect class="b" style="--i:61" x="428.5" y="22.4" width="4" height="75.3" rx="2"/>
+    <rect class="b" style="--i:62" x="435.5" y="26.8" width="4" height="66.3" rx="2"/>
+    <rect class="b" style="--i:63" x="442.5" y="20.1" width="4" height="79.8" rx="2"/>
+    <rect class="b" style="--i:64" x="449.5" y="28.7" width="4" height="62.6" rx="2"/>
+    <rect class="b" style="--i:65" x="456.5" y="23.9" width="4" height="72.2" rx="2"/>
+    <rect class="b" style="--i:66" x="463.5" y="29.8" width="4" height="60.3" rx="2"/>
+    <rect class="b" style="--i:67" x="470.5" y="39.5" width="4" height="41.1" rx="2"/>
+    <rect class="b" style="--i:68" x="477.5" y="45.1" width="4" height="29.9" rx="2"/>
+    <rect class="b" style="--i:69" x="484.5" y="54.4" width="4" height="11.1" rx="2"/>
+    <rect class="b" style="--i:76" x="533.5" y="53.5" width="4" height="12.9" rx="2"/>
+    <rect class="b" style="--i:77" x="540.5" y="39.1" width="4" height="41.9" rx="2"/>
+    <rect class="b" style="--i:78" x="547.5" y="29.4" width="4" height="61.1" rx="2"/>
+    <rect class="b" style="--i:79" x="554.5" y="24.5" width="4" height="70.9" rx="2"/>
+    <rect class="b" style="--i:80" x="561.5" y="16.3" width="4" height="87.3" rx="2"/>
+    <rect class="b" style="--i:81" x="568.5" y="17.2" width="4" height="85.6" rx="2"/>
+    <rect class="b" style="--i:82" x="575.5" y="29.6" width="4" height="60.7" rx="2"/>
+    <rect class="b" style="--i:83" x="582.5" y="18.2" width="4" height="83.7" rx="2"/>
+    <rect class="b" style="--i:84" x="589.5" y="20.0" width="4" height="80.0" rx="2"/>
+    <rect class="b" style="--i:85" x="596.5" y="6.0" width="4" height="108.0" rx="2"/>
+    <rect class="b" style="--i:86" x="603.5" y="6.0" width="4" height="108.0" rx="2"/>
+    <rect class="b" style="--i:87" x="610.5" y="6.0" width="4" height="108.0" rx="2"/>
+    <rect class="b" style="--i:88" x="617.5" y="10.7" width="4" height="98.6" rx="2"/>
+    <rect class="b" style="--i:89" x="624.5" y="29.5" width="4" height="61.0" rx="2"/>
+    <rect class="b" style="--i:90" x="631.5" y="22.5" width="4" height="74.9" rx="2"/>
+    <rect class="b" style="--i:91" x="638.5" y="12.7" width="4" height="94.6" rx="2"/>
+    <rect class="b" style="--i:92" x="645.5" y="23.6" width="4" height="72.8" rx="2"/>
+    <rect class="b" style="--i:93" x="652.5" y="19.4" width="4" height="81.1" rx="2"/>
+    <rect class="b" style="--i:94" x="659.5" y="30.8" width="4" height="58.5" rx="2"/>
+    <rect class="b" style="--i:95" x="666.5" y="39.4" width="4" height="41.3" rx="2"/>
+    <rect class="b" style="--i:96" x="673.5" y="47.5" width="4" height="24.9" rx="2"/>
+    <rect class="b" style="--i:97" x="680.5" y="53.4" width="4" height="13.3" rx="2"/>
+    </g></svg>
+    <div class="transcript" aria-hidden="true">
+      <span class="w"><span class="word" lang="ta">வணக்கம்</span><span class="lang">Tamil</span></span>
+      <span class="w"><span class="word" lang="si">ආයුබෝවන්</span><span class="lang">Sinhala</span></span>
+      <span class="w"><span class="word" lang="en">hello</span><span class="lang">English</span></span>
+    </div>
+    <figcaption>A greeting in Tamil, Sinhala and English, as a recogniser sees it: one waveform, three scripts. Speech in Sri Lanka often moves between these languages, so the goal is one small model that handles all three.</figcaption>
+  </figure>
+</div>
+
+<section id="news" aria-labelledby="news-h">
+  <h2 id="news-h">News</h2>
+  <ul class="news">
+    <li><time datetime="2026-11">Nov 2026</time><span>Started a PRISMA 2020 systematic review of knowledge distillation and compression for efficient speech recognition. The first database searches returned 4,045 unique records, now being screened.</span></li>
+    <li><time datetime="2026-10">Oct 2026</time><span>Joined the Department of Computer Science and Engineering, University of Moratuwa, as a Research Assistant, starting an MSc by research on multilingual speech recognition.</span></li>
+    <li><time datetime="2026-07">Jul 2026</time><span>Presented our protocol-aware multimodal assessment work at <abbr title="International Postgraduate Conference and Research Forum">IPCRF</abbr> 2026, hosted by the Graduate School of The Education University of Hong Kong.</span></li>
+    <li><time datetime="2026">2026</time><span>Our ARTS–Defibrillation study protocol is under review at <em>BMC Medical Education</em>.</span></li>
+    <li><time datetime="2026-02">Feb 2026</time><span>Joined the Department of Computer Engineering, University of Peradeniya, as a Teaching Assistant, and began co-supervising the ARTS final-year project.</span></li>
+    <li><time datetime="2025-08">Aug 2025</time><span>Graduated from the University of Peradeniya with a BSc Engineering (Hons) in Computer Engineering, First Class Honours.</span></li>
+  </ul>
+</section>
+
+<section id="research" aria-labelledby="research-h">
+  <h2 id="research-h">Research</h2>
+
+  <article class="project">
+    <h3>Small, efficient speech recognition for Sinhala, Sri Lankan Tamil and English</h3>
+    <p class="meta"><span>MSc by research, University of Moratuwa, supervised by Prof. Uthayasanker Thayasivam</span><span>Oct 2026 to present</span></p>
+    <p>Large multilingual speech recognisers work well for some languages and much less well for others, and most are too large for the hardware many people in Sri Lanka use. Sinhala and Sri Lankan Tamil are both under-served, and everyday speech often mixes them with English. I am studying how the knowledge of a large pretrained speech model can be distilled into one small model that handles all three languages, and which further compression steps can be added before accuracy drops.</p>
+    <ol class="pipeline" aria-label="Research pipeline">
+      <li><strong>Teacher</strong>A large pretrained speech model, chosen by its measured accuracy on the three languages</li>
+      <li><strong>Distil</strong>Output-level and hidden-state distillation, with one weight for how closely the student follows</li>
+      <li><strong>Compress</strong>Students at a half, a quarter and an eighth of the teacher’s size, then quantisation</li>
+      <li><strong>Measure</strong>Error rate per language next to size, latency and memory on an ordinary CPU</li>
+    </ol>
+    <ul>
+      <li>One student for three languages and two scripts besides Latin: a shared character vocabulary covers Sinhala, Tamil and English, so a single model transcribes all three.</li>
+      <li>Distillation objectives are compared under one compute budget and one evaluation protocol, with English scored in every run so that gains for one language are never bought with losses in another.</li>
+      <li>The design rests on a systematic review of distillation and compression for speech recognition, following PRISMA 2020, now in progress.</li>
+    </ul>
+    <p>The aim is a recipe that other low-resource languages can follow, not only a model for these three.</p>
+    <p class="topics">Speech recognition, knowledge distillation, model compression, low-resource languages</p>
+  </article>
+
+  <article class="project">
+    <h3>ARTS: AI-assisted assessment of defibrillation skills</h3>
+    <p class="meta"><span>Department of Computer Engineering with the Department of Anaesthesiology and Critical Care, University of Peradeniya</span><span>Feb 2026 to present; research collaborator and co-supervisor of the final-year student team</span></p>
+    <p>Medical students practise defibrillation in simulation labs, where every step is short, fast and safety-critical, and even experienced assessors agree only moderately. ARTS assesses each step of a recorded procedure from the video and from the student’s spoken safety commands, and explains every decision it makes.</p>
+    <ul>
+      <li>A video branch uses object detection (YOLOv8) and pose and hand tracking (MediaPipe) to find the paddles, the pads, oxygen removal and the shock shown on the monitor.</li>
+      <li>A speech branch transcribes commands such as “oxygen away” and “all stand clear” and places them on the same timeline.</li>
+      <li>A rule engine checks the presence, order and timing of each step and returns pass, fail or unable to assess, with feedback the student can act on.</li>
+      <li>The study protocol compares the system with faculty assessors on the same recordings, using Cohen’s kappa and intraclass correlation, with a 20-student pilot and a 100-student main study.</li>
+    </ul>
+    <p class="topics">Multimodal AI, computer vision, speech, medical education</p>
+    <ul class="actions">
+      <li><a href="#pub-arts">Study protocol (under review)</a></li>
+      <li><a href="https://drive.google.com/file/d/1F_MKkAgnr2j5t7raY_pTwUubx5-Daq4g/view?usp=sharing">IPCRF 2026 presentation certificate</a></li>
+    </ul>
+  </article>
+
+  <article class="project">
+    <h3>Classifying concrete degradation and estimating residual strength from a photograph</h3>
+    <p class="meta"><span>Final-year research project, University of Peradeniya, with the Department of Civil Engineering</span><span>Dec 2024 to Aug 2025</span></p>
+    <p class="pull">One image of a concrete surface, three questions: what kind of damage is this, where is it, and how much strength is left?</p>
+    <ul>
+      <li>Built a dataset of 1,054 images from field photographs, curated web images, synthetic damage overlays and augmentation, covering biological growth, chloride attack and sulphate attack.</li>
+      <li>Compared five classifiers; ConvNeXtV2-Tiny reached 98.85% validation accuracy across the three damage types.</li>
+      <li>Located chemically affected regions with HSV and LAB colour-space segmentation, then estimated residual compressive strength for four chemicals with a DenseNet121 regressor. Mean absolute error stayed below 1 MPa for sodium chloride, hydrochloric acid and sulphuric acid, and was 9.8 MPa for magnesium sulphate, the hardest case (2.70 MPa on average). Strength labels were estimated from published colour–strength relationships, not measured in the laboratory.</li>
+    </ul>
+    <div class="figs">
+      <figure><img src="assets/img/concrete-biological.jpg" alt="Concrete wall with green moss and microbial growth" loading="lazy" width="1100" height="601"><figcaption>Biological growth on concrete, photographed on the Peradeniya campus for the dataset.</figcaption></figure>
+      <figure><img src="assets/img/concrete-synthetic-chloride.jpg" alt="Grey concrete texture with rust-coloured streaks added synthetically" loading="lazy" width="640" height="640"><figcaption>A synthetic chloride-attack image generated for training.</figcaption></figure>
+      <figure><img class="contain" src="assets/img/concrete-confusion-matrix.jpg" alt="Validation confusion matrix: 69 of 69 biological, 60 of 61 chloride and 43 of 44 sulphate images correct" loading="lazy" width="1119" height="911"><figcaption>Validation confusion matrix of the ConvNeXtV2-Tiny classifier.</figcaption></figure>
+    </div>
+    <p class="topics">Computer vision, image classification, regression, structural health monitoring</p>
+    <ul class="actions">
+      <li><a href="https://github.com/cepdnaclk/e19-4yp-Detection-of-Biological-Chemical-Degradation-on-Concrete-Structures-Using-Computer-Vision">Code</a></li>
+      <li><a href="https://drive.google.com/drive/folders/1Xxh6KGtbP2gfxh8f_IX1maPjXkSeMfj7?usp=sharing">Image dataset</a></li>
+      <li><a href="https://projects.ce.pdn.ac.lk/4yp/e19/Detection-of-Biological-Chemical-Degradation-on-Concrete-Structures-Using-Computer-Vision/">Project page</a></li>
+      <li><a href="#pub-concrete">Manuscript</a></li>
+    </ul>
+  </article>
+
+  <article class="project">
+    <h3>Situational vulnerability in disaster early-warning systems</h3>
+    <p class="meta"><span>Remote research collaboration with Dr. Anuradha Madugalla, Deakin University</span></p>
+    <p>People use early-warning systems under stress, urgency and cognitive overload, conditions that most requirements methods do not model. I reviewed the literature on human-centred, contextual and adaptive requirements engineering and on disaster informatics, and designed interview and survey studies toward a context-aware, goal-oriented requirements framework with explainable adaptive behaviour.</p>
+    <p class="topics">Human-centred requirements engineering, adaptive systems, qualitative research</p>
+  </article>
+</section>
+
+<section id="publications" aria-labelledby="pub-h">
+  <h2 id="pub-h">Publications and talks</h2>
+  <h3 class="pubgroup">Under review</h3>
+  <ul class="pubs">
+    <li id="pub-arts">
+      <span class="pub-title">Artificial intelligence versus faculty-based evaluation of defibrillation skills in undergraduate anaesthesia education: study protocol for a comparative study (ARTS–Defibrillation Study)</span>
+      <span class="authors">S. U. D. Samarasinghe, R. G. Ragel, S. Nanayakkara, R. Bandara, D. M. P. D. Munasingha, P. Weerasinghe, V. S. K. Dharmasena, P. T. Wickramasinghe, U. Tilakaratne, K. Ketheeswaran, N. Ananthasagaran, <strong>H. Arudchelvan</strong></span>
+      <span class="venue"><span class="status">Under review</span>, <em>BMC Medical Education</em>, 2026</span>
+    </li>
+  </ul>
+  <h3 class="pubgroup">Manuscripts</h3>
+  <ul class="pubs">
+    <li id="pub-concrete">
+      <span class="pub-title">Computer vision driven classification of biological and chemical degradation and residual strength estimation in concrete structures</span>
+      <span class="authors">H. Thevaranjan*, <strong>H. Arudchelvan*</strong>, S. Muralitharan*, Y. Vimukthi, U. Jayasinghe, J. A. S. C. Jayasinghe, A. J. Dammika</span>
+      <span class="venue"><span class="status">Journal manuscript</span>, in submission, 2025. <a href="https://github.com/cepdnaclk/e19-4yp-Detection-of-Biological-Chemical-Degradation-on-Concrete-Structures-Using-Computer-Vision">Code</a>, <a href="https://drive.google.com/drive/folders/1Xxh6KGtbP2gfxh8f_IX1maPjXkSeMfj7?usp=sharing">data</a></span>
+    </li>
+    <li>
+      <span class="pub-title">A systematic review of knowledge distillation and model compression for efficient automatic speech recognition</span>
+      <span class="venue"><span class="status">In preparation</span>, PRISMA 2020 systematic review</span>
+    </li>
+  </ul>
+  <p class="note">* Equal contribution.</p>
+  <h3 class="pubgroup">Talks</h3>
+  <ul class="pubs">
+    <li><span class="pub-title">Protocol aware multimodal learning for automated assessment of defibrillation skills in medical simulation labs</span>
+      <span class="venue">International Postgraduate Conference and Research Forum (IPCRF) 2026, Graduate School, The Education University of Hong Kong, July 2026. <a href="https://drive.google.com/file/d/1F_MKkAgnr2j5t7raY_pTwUubx5-Daq4g/view?usp=sharing">Certificate</a></span></li>
+  </ul>
+</section>
+
+<section id="experience" aria-labelledby="exp-h">
+  <h2 id="exp-h">Experience</h2>
+  <ol class="timeline" reversed>
+    <li><span class="when">Oct 2026 to now</span><div><h3>Research Assistant</h3><span class="org">Department of Computer Science and Engineering, University of Moratuwa</span><p>Research on efficient multilingual speech recognition (MSc by research): systematic literature review, methodology and experimental design, and the training and evaluation pipeline.</p></div></li>
+    <li><span class="when">Feb 2026 to Oct 2026</span><div><h3>Teaching Assistant</h3><span class="org">Department of Computer Engineering, University of Peradeniya</span><p>Tutorials and laboratory sessions, assessment preparation and grading, student consultations and undergraduate project guidance. Co-supervised the ARTS final-year team with Prof. Roshan Ragel and Dr. Senani Samarasinghe.</p></div></li>
+    <li><span class="when">Aug 2025 to Feb 2026</span><div><h3>Associate Software Engineer</h3><span class="org">Rubaai Technologies</span><p>Core banking web APIs, including Account Inquiry and the JustPay flows (registration, OTP verification, mandate, transaction and refund), with Spring Boot, PostgreSQL, Firebase and Google Cloud.</p></div></li>
+    <li><span class="when">Jul 2024 to Jan 2025</span><div><h3>Software Engineer Intern</h3><span class="org">GTN Technologies, Colombo</span><p>End-of-day financial reporting stored on AWS S3 with expiry policies; asynchronous processing with thread pools; secure push notifications for report downloads; an automated enum-generation step linking back end and front end; GraphQL pagination for faster front-end loading. React, Spring Boot, PostgreSQL.</p></div></li>
+  </ol>
+</section>
+
+<section id="education" aria-labelledby="edu-h">
+  <h2 id="edu-h">Education</h2>
+  <ol class="timeline" reversed>
+    <li><span class="when">2021 to 2025</span><div><h3>BSc Engineering (Hons), Computer Engineering</h3><span class="org">University of Peradeniya, Sri Lanka</span><p>First Class Honours, GPA 3.70 / 4.00, awarded August 2025. Final-year research project I and II graded A and A+.</p><p class="muted">Selected courses: Neural Networks and Fuzzy Systems, Image Processing, Signal Processing, Design and Analysis of Experiments, Probability and Statistics, Linear Algebra, Calculus, Numerical Methods, Discrete Mathematics, Complex Analysis, Data Structures and Algorithms, Operating Systems, Computer Architecture.</p></div></li>
+    <li><span class="when">2017 to 2019</span><div><h3>GCE Advanced Level, physical science stream</h3><span class="org">Jaffna Hindu College, Jaffna</span><p>A grades in Physics, Chemistry and Combined Mathematics, and in General English; Z-score 2.1646, within the top 3% in Sri Lanka.</p></div></li>
+    <li><span class="when">2015 to 2016</span><div><h3>GCE Ordinary Level</h3><span class="org">Jaffna Hindu College, Jaffna</span><p>A grades in all nine subjects.</p></div></li>
+  </ol>
+</section>
+
+<section id="projects" aria-labelledby="proj-h">
+  <h2 id="proj-h">Engineering projects</h2>
+  <div class="grid2">
+    <div><h3>SUREWAY: school van tracking</h3><span class="when">2023 to 2024</span><p>An IoT system linking embedded hardware, MQTT messaging, cloud services and web apps so parents can follow a school van live. I led the five-person team through the full development cycle.</p><ul class="actions"><li><a href="https://projects.ce.pdn.ac.lk/3yp/e19/School-Van-Tracking-System/">Project page</a></li><li><a href="https://github.com/cepdnaclk/e19-3yp-School-Van-Tracking-System">Code</a></li></ul></div>
+    <div><h3>Online shoppers’ purchase prediction</h3><span class="when">Machine learning course project</span><p>Predicting purchase intent from session behaviour: feature engineering, oversampling for class imbalance, and a comparison of five supervised models.</p><ul class="actions"><li><a href="https://projects.ce.pdn.ac.lk/co544/e19/Online-Shoppers-Purchase-Prediction/">Project page</a></li><li><a href="https://github.com/cepdnaclk/e19-CO544-Online-Shoppers-Purchase-Prediction">Code</a></li></ul></div>
+    <div><h3>Crop modelling tool for Sri Lanka</h3><span class="when">2022 to 2023</span><p>A web application that estimates paddy yield from user-defined inputs, with predictive visualisations and a curated agricultural database.</p><ul class="actions"><li><a href="https://projects.ce.pdn.ac.lk/co227/e19/Crop-Modelling-Tool-For-SriLanka/">Project page</a></li><li><a href="https://github.com/cepdnaclk/e19-co227-Crop-Modelling-Tool-For-SriLanka">Code</a></li></ul></div>
+    <div><h3>Action plan management system</h3><span class="when">Volunteer work, University of Peradeniya</span><p>A role-based PHP and MySQL web application for creating, monitoring and approving departmental action plans.</p><ul class="actions"><li><a href="https://drive.google.com/file/d/1TNXfqGSkW3jXxgethBbIPW0ndFy3s_q6/view?usp=sharing">Certificate</a></li></ul></div>
+    <div><h3>Library management system</h3><span class="when">Software construction course project</span><p>A mobile application for book tracking, reservations and library administration.</p><ul class="actions"><li><a href="https://projects.ce.pdn.ac.lk/co225/e19/Library-Management-System/">Project page</a></li><li><a href="https://github.com/cepdnaclk/e19-co225-Library-Management-System">Code</a></li></ul></div>
+    <div><h3>MONA dashboard</h3><span class="when">Jan to May 2024</span><p>An industrial React dashboard showing the real-time status of every moulding machine on a factory floor.</p></div>
+  </div>
+</section>
+
+<section id="more" aria-labelledby="more-h">
+  <h2 id="more-h">Skills, honours and training</h2>
+  <dl class="skills">
+    <dt>Research methods</dt><dd>Systematic reviews (PRISMA 2020), experimental design, model evaluation, interview and survey design, technical writing</dd>
+    <dt>Machine learning</dt><dd>PyTorch, TensorFlow, scikit-learn, NumPy, pandas, OpenCV, Matplotlib</dd>
+    <dt>Programming</dt><dd>Python, Java, C, C++, JavaScript, SQL</dd>
+    <dt>Systems</dt><dd>Linux, Git, Docker, Spring Boot, GraphQL, AWS, Firebase, PostgreSQL</dd>
+    <dt>Languages</dt><dd>Tamil (native); English (IELTS Academic overall 7.5, CEFR C1, April 2026)</dd>
+  </dl>
+
+  <h3 class="pubgroup">Honours</h3>
+  <ul class="plain">
+    <li>First Class Honours, BSc Engineering, University of Peradeniya, 2025</li>
+    <li>12th of more than 150 participants, ACES Coders v10.0, a 12-hour national programming contest for undergraduates, 2023</li>
+    <li>GCE Advanced Level Z-score 2.1646, within the top 3% in Sri Lanka, 2019</li>
+  </ul>
+
+  <h3 class="pubgroup">Workshops and certificates</h3>
+  <ul class="plain">
+    <li>AI for Engineering: Shaping the Next Generation of Intelligent Solutions, ICEH 2026 pre-conference webinar by Prof. Roshan Ragel, March 2026. <a href="https://drive.google.com/file/d/198Dmf9Zvh88rQq5wzLHAhSSg_VkaOpda/view?usp=sharing">Certificate</a></li>
+    <li>Research into Words: Writing Clear and Effective Abstracts, academic writing webinar by Prof. Jagath Manatunge, March 2026. <a href="https://drive.google.com/file/d/1bJ8NIYoa-L9B3voKdqLFeLXyP9ikEoPT/view?usp=sharing">Certificate</a></li>
+    <li>Cloud Computing Essentials and Services, IBM on Coursera, 2023. <a href="https://drive.google.com/file/d/1847bjGd8sxvuns2jKMkDOgRg-QO5y_7p/view?usp=drive_link">Certificate</a></li>
+    <li>Communication Networks: Fundamentals and Applications, Indonesia Cyber Education Institute on Coursera, 2023. <a href="https://drive.google.com/file/d/1a04tq4RPOho6HbMqUBJPxEE2Xkk2Z2qx/view?usp=drive_link">Certificate</a></li>
+  </ul>
+
+  <h3 class="pubgroup">Service</h3>
+  <ul class="plain">
+    <li>Member, <a href="https://people.ce.pdn.ac.lk/badges/web-consultation-team/">Web Consultation Team</a>, University of Peradeniya: reviewing official university web content for clarity, consistency and usability</li>
+    <li>Webpage and Data Engineering Team, University of Peradeniya: improving the structure and search visibility of university websites</li>
+  </ul>
+</section>
+
+<section id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Contact</h2>
+  <p>I am happy to hear from researchers working on speech, efficient models or multimodal AI, and from anyone interested in Sinhala and Tamil language technology. References are available on request.</p>
+  <p class="contact-line"><a href="mailto:harishantharudchelvan@gmail.com">harishantharudchelvan@gmail.com</a></p>
+  <p class="muted">Based in Sri Lanka. Also on <a href="https://github.com/Arul-Hari">GitHub</a> and <a href="https://www.linkedin.com/in/arulhari">LinkedIn</a>.</p>
+</section>
+
+<footer>© 2026 Harishanth Arudchelvan. Last updated November 2026.</footer>
+</main>
+</div>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(!('IntersectionObserver' in window)||!links.length)return;
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var current=null;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        if(current)current.removeAttribute('aria-current');
+        current=map[e.target.id];
+        if(current)current.setAttribute('aria-current','true');
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+})();
+</script>
+</body>
+</html>

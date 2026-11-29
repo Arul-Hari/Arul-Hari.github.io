@@ -1,0 +1,183 @@
+% Academic CV of Harishanth Arudchelvan (two pages). Compile: pdflatex cv.tex
+% Layout adapted from the author's RenderCV-style CV template.
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[ignoreheadfoot, top=1.6cm, bottom=1.6cm, left=1.8cm, right=1.8cm, footskip=0.8cm]{geometry}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{18, 108, 102}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage[pdftitle={Harishanth Arudchelvan - CV}, pdfauthor={Harishanth Arudchelvan}, pdfcreator={LaTeX}, colorlinks=true, urlcolor=primaryColor, linkcolor=primaryColor]{hyperref}
+\usepackage{bookmark}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{needspace}
+\usepackage{iftex}
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+\fi
+\usepackage{charter}
+
+\raggedright
+\linespread{1.02}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large\color{primaryColor}}{}{0pt}{}[\vspace{1pt}\color{black!25}\titlerule]
+\titlespacing{\section}{0pt}{0.28cm}{0.12cm}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+\newenvironment{highlights}{\begin{itemize}[topsep=0.08cm, parsep=0.03cm, partopsep=0pt, itemsep=1pt, leftmargin=10pt]}{\end{itemize}}
+
+\newenvironment{onecolentry}{\begin{adjustwidth}{0.00001cm}{0.00001cm}}{\end{adjustwidth}}
+\newenvironment{twocolentry}[2][]{%
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.0cm}
+    \begin{paracol}{2}
+}{%
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+\newcommand{\gap}{\vspace{0.12cm}}
+
+\begin{document}
+
+\begin{center}
+    {\fontsize{24pt}{26pt}\selectfont\textbf{Harishanth Arudchelvan}}\\[5pt]
+    \small
+    \href{mailto:harishantharudchelvan@gmail.com}{harishantharudchelvan@gmail.com} \enspace$|$\enspace
+    \href{https://arul-hari.github.io/}{arul-hari.github.io} \enspace$|$\enspace
+    \href{https://github.com/Arul-Hari}{github.com/Arul-Hari} \enspace$|$\enspace
+    \href{https://www.linkedin.com/in/arulhari}{linkedin.com/in/arulhari}
+\end{center}
+
+\vspace{-0.1cm}
+\section{Research interests}
+Efficient multilingual speech recognition, knowledge distillation and model compression, low-resource languages (Sinhala, Tamil), multimodal AI for healthcare and education, trustworthy AI.
+
+\section{Education}
+\begin{twocolentry}{Oct 2026 -- present}
+    \textbf{University of Moratuwa}, MSc by research, Computer Science and Engineering
+\end{twocolentry}
+\begin{onecolentry}\begin{highlights}
+    \item Language-aware knowledge distillation for efficient multilingual speech recognition. Supervisor: Prof.\ Uthayasanker Thayasivam.
+\end{highlights}\end{onecolentry}
+\gap
+\begin{twocolentry}{Mar 2021 -- Aug 2025}
+    \textbf{University of Peradeniya}, BSc Engineering (Hons), Computer Engineering
+\end{twocolentry}
+\begin{onecolentry}\begin{highlights}
+    \item First Class Honours, GPA 3.70 / 4.00 (degree effective 19 August 2025). Final-year project I and II: A and A+.
+    \item Selected courses: Neural Networks and Fuzzy Systems, Image Processing, Signal Processing, Design and Analysis of Experiments, Probability and Statistics, Linear Algebra, Numerical Methods.
+\end{highlights}\end{onecolentry}
+\gap
+\begin{twocolentry}{2017 -- 2019}
+    \textbf{Jaffna Hindu College}, GCE Advanced Level, physical science
+\end{twocolentry}
+\begin{onecolentry}\begin{highlights}
+    \item A grades in Physics, Chemistry, Combined Mathematics and General English; Z-score 2.1646 (top 3\% in Sri Lanka). GCE Ordinary Level (2016): nine A grades.
+\end{highlights}\end{onecolentry}
+
+\section{Research experience}
+\begin{twocolentry}{Oct 2026 -- present}
+    \textbf{Efficient speech recognition for Sinhala, Sri Lankan Tamil and English}\\
+    \textit{Research Assistant, University of Moratuwa}
+\end{twocolentry}
+\begin{onecolentry}\begin{highlights}
+    \item Studying how a large pretrained speech model can be distilled into one small trilingual recogniser, comparing output-level and hidden-state distillation for students of several sizes under one compute budget.
+    \item Evaluating word and character error rate per language together with model size, latency and memory on an ordinary CPU.
+    \item Leading a PRISMA 2020 systematic review of knowledge distillation and compression for speech recognition (4,045 unique records from the first database searches).
+\end{highlights}\end{onecolentry}
+\gap
+\begin{twocolentry}{Feb 2026 -- present}
+    \textbf{ARTS: multimodal AI assessment of defibrillation skills}\\
+    \textit{University of Peradeniya, Computer Engineering and Anaesthesiology}
+\end{twocolentry}
+\begin{onecolentry}\begin{highlights}
+    \item Co-supervising the final-year engineering team with Prof.\ Roshan Ragel and Dr.\ Senani Samarasinghe. Video (object detection, pose and hand tracking) and spoken safety commands on one timeline; an explainable rule engine checks each step. The protocol compares the system with faculty assessors (Cohen's kappa, ICC).
+\end{highlights}\end{onecolentry}
+\gap
+\begin{twocolentry}{Dec 2024 -- Aug 2025}
+    \textbf{Concrete degradation classification and residual strength estimation}\\
+    \textit{Final-year research project, University of Peradeniya}
+\end{twocolentry}
+\begin{onecolentry}\begin{highlights}
+    \item Built a 1,054-image dataset (field, curated web, synthetic, augmented) of biological, chloride and sulphate attack; ConvNeXtV2-Tiny reached 98.85\% validation accuracy among five classifiers.
+    \item HSV/LAB segmentation of chemically affected regions and DenseNet121 regression of residual strength (average MAE 2.70 MPa over four chemicals). Code and data are public.
+\end{highlights}\end{onecolentry}
+\gap
+\begin{twocolentry}{Remote}
+    \textbf{Situational vulnerability in disaster early-warning systems}\\
+    \textit{Research collaboration with Dr.\ Anuradha Madugalla, Deakin University}
+\end{twocolentry}
+\begin{onecolentry}\begin{highlights}
+    \item Literature review on human-centred, contextual and adaptive requirements engineering; designed interview and survey studies toward a context-aware, goal-oriented requirements framework.
+\end{highlights}\end{onecolentry}
+
+\section{Publications and talks}
+\begin{onecolentry}
+\textbf{Under review}\\[2pt]
+S.\ U.\ D.\ Samarasinghe, R.\ G.\ Ragel, S.\ Nanayakkara, R.\ Bandara, D.\ M.\ P.\ D.\ Munasingha, P.\ Weerasinghe, V.\ S.\ K.\ Dharmasena, P.\ T.\ Wickramasinghe, U.\ Tilakaratne, K.\ Ketheeswaran, N.\ Ananthasagaran, \textbf{H.\ Arudchelvan}. \textit{Artificial intelligence versus faculty-based evaluation of defibrillation skills in undergraduate anaesthesia education: study protocol for a comparative study (ARTS--Defibrillation Study).} Under review, \textit{BMC Medical Education}, 2026.
+\end{onecolentry}
+\gap
+\begin{onecolentry}
+\textbf{Manuscripts}\\[2pt]
+H.\ Thevaranjan*, \textbf{H.\ Arudchelvan*}, S.\ Muralitharan*, Y.\ Vimukthi, U.\ Jayasinghe, J.\ A.\ S.\ C.\ Jayasinghe, A.\ J.\ Dammika. \textit{Computer vision driven classification of biological and chemical degradation and residual strength estimation in concrete structures.} Journal manuscript, in submission, 2025. (*equal contribution)\\[3pt]
+\textit{A systematic review of knowledge distillation and model compression for efficient automatic speech recognition.} In preparation.
+\end{onecolentry}
+\gap
+\begin{onecolentry}
+\textbf{Talk}\\[2pt]
+\textit{Protocol aware multimodal learning for automated assessment of defibrillation skills in medical simulation labs.} International Postgraduate Conference and Research Forum (IPCRF) 2026, Graduate School, The Education University of Hong Kong, July 2026. \href{https://drive.google.com/file/d/1F_MKkAgnr2j5t7raY_pTwUubx5-Daq4g/view?usp=sharing}{[certificate]}
+\end{onecolentry}
+
+\section{Professional experience}
+\begin{onecolentry}\textbf{Research Assistant}, University of Moratuwa, since October 2026 (see Research experience).\end{onecolentry}
+\gap
+\begin{twocolentry}{Feb 2026 -- Oct 2026}
+    \textbf{Teaching Assistant}, Computer Engineering, University of Peradeniya
+\end{twocolentry}
+\gap
+\begin{twocolentry}{Aug 2025 -- Feb 2026}
+    \textbf{Associate Software Engineer}, Rubaai Technologies
+\end{twocolentry}
+\begin{onecolentry}\begin{highlights}
+    \item Core banking web APIs (Account Inquiry, JustPay flows) with Spring Boot, PostgreSQL, Firebase and Google Cloud.
+\end{highlights}\end{onecolentry}
+\gap
+\begin{twocolentry}{Jul 2024 -- Jan 2025}
+    \textbf{Software Engineer Intern}, GTN Technologies, Colombo
+\end{twocolentry}
+\begin{onecolentry}\begin{highlights}
+    \item End-of-day financial reporting on AWS S3, asynchronous processing, secure report notifications (React, Spring Boot, GraphQL).
+\end{highlights}\end{onecolentry}
+
+\section{Skills}
+\begin{onecolentry}\begin{highlights}
+    \item \textbf{Research methods:} systematic reviews (PRISMA 2020), experimental design, model evaluation, interview and survey design, technical writing.
+    \item \textbf{Machine learning:} PyTorch, TensorFlow, scikit-learn, NumPy, pandas, OpenCV, Matplotlib.
+    \item \textbf{Programming and systems:} Python, Java, C, C++, JavaScript, SQL; Linux, Git, Docker, Spring Boot, GraphQL, AWS, Firebase, PostgreSQL.
+    \item \textbf{Languages:} Tamil (native); English (IELTS Academic overall 7.5, CEFR C1, April 2026).
+\end{highlights}\end{onecolentry}
+
+\section{Honours, training and service}
+\begin{onecolentry}\begin{highlights}
+    \item First Class Honours, BSc Engineering, University of Peradeniya (2025).
+    \item 12th of 150+ participants, ACES Coders v10.0, 12-hour national programming contest for undergraduates (2023).
+    \item Workshops (March 2026): \textit{AI for Engineering}, ICEH 2026 pre-conference webinar, Prof.\ Roshan Ragel \href{https://drive.google.com/file/d/198Dmf9Zvh88rQq5wzLHAhSSg_VkaOpda/view?usp=sharing}{[certificate]}; \textit{Research into Words: Writing Clear and Effective Abstracts}, Prof.\ Jagath Manatunge \href{https://drive.google.com/file/d/1bJ8NIYoa-L9B3voKdqLFeLXyP9ikEoPT/view?usp=sharing}{[certificate]}.
+    \item Coursera (2023): Cloud Computing Essentials and Services, IBM \href{https://drive.google.com/file/d/1847bjGd8sxvuns2jKMkDOgRg-QO5y_7p/view?usp=drive_link}{[certificate]}; Communication Networks, Indonesia Cyber Education Institute \href{https://drive.google.com/file/d/1a04tq4RPOho6HbMqUBJPxEE2Xkk2Z2qx/view?usp=drive_link}{[certificate]}.
+    \item Service: Web Consultation Team and Webpage and Data Engineering Team, University of Peradeniya; built a role-based action plan management system for the university \href{https://drive.google.com/file/d/1TNXfqGSkW3jXxgethBbIPW0ndFy3s_q6/view?usp=sharing}{[certificate]}.
+\end{highlights}\end{onecolentry}
+
+
+\end{document}

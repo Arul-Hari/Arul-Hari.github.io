@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arul-hari.github.io/sitemap.xml
